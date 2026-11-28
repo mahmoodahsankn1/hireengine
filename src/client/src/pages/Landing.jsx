@@ -85,6 +85,16 @@ export default function Landing() {
           </div>
         </div>
 
+        <div className="landing-hero-portrait">
+          <img src="/image2.png" alt="Recruiter reviewing candidates on a tablet" />
+        </div>
+      </section>
+
+      <section className="landing-pipeline-section" aria-labelledby="pipeline-title">
+        <div className="landing-pipeline-intro">
+          <h2 id="pipeline-title">A clear view of every candidate</h2>
+          <p>Follow applications, interviews, and team review in one connected pipeline.</p>
+        </div>
         <section className="landing-demo" data-ui aria-label="Interactive example hiring pipeline">
           <header className="landing-demo-heading">
             <div>
@@ -138,24 +148,29 @@ export default function Landing() {
       </section>
 
       <section className="landing-how" id="how-it-works" aria-labelledby="how-title">
-        <div className="landing-how-intro">
-          <h2 id="how-title">A clearer hiring journey</h2>
-          <p>Keep the next action visible at every stage, from opening a role to meeting a candidate.</p>
+        <figure className="landing-how-portrait">
+          <img src="/image1.png" alt="Recruiter reviewing an application on a phone" loading="lazy" />
+        </figure>
+        <div className="landing-how-content">
+          <div className="landing-how-intro">
+            <h2 id="how-title">A clearer hiring journey</h2>
+            <p>Keep the next action visible at every stage, from opening a role to meeting a candidate.</p>
+          </div>
+          <ol className="landing-how-steps">
+            <li>
+              <h3>Set up the role</h3>
+              <p>Define the position, requirements, and interview availability before you publish.</p>
+            </li>
+            <li>
+              <h3>Review applicants</h3>
+              <p>Collect applications and use structured signals to decide who moves forward.</p>
+            </li>
+            <li>
+              <h3>Meet and decide</h3>
+              <p>Coordinate interviews, share feedback, and keep the hiring decision with your team.</p>
+            </li>
+          </ol>
         </div>
-        <ol className="landing-how-steps">
-          <li>
-            <h3>Set up the role</h3>
-            <p>Define the position, requirements, and interview availability before you publish.</p>
-          </li>
-          <li>
-            <h3>Review applicants</h3>
-            <p>Collect applications and use structured signals to decide who moves forward.</p>
-          </li>
-          <li>
-            <h3>Meet and decide</h3>
-            <p>Coordinate interviews, share feedback, and keep the hiring decision with your team.</p>
-          </li>
-        </ol>
       </section>
 
       <section className="landing-about" id="about-us" aria-labelledby="about-title">
