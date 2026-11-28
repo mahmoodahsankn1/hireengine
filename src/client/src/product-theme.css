@@ -858,7 +858,30 @@ a {
 }
 
 .landing-hero-copy {
+  align-self: start;
+  margin-top: clamp(2.5rem, 8vh, 4.5rem);
   padding: 0;
+}
+
+.landing-reveal-enabled [data-scroll-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 480ms ease, transform 480ms ease;
+}
+
+.landing-reveal-enabled [data-scroll-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.landing-feature-list [data-scroll-reveal]:nth-child(2),
+.landing-how-steps [data-scroll-reveal]:nth-child(2) {
+  transition-delay: 70ms;
+}
+
+.landing-feature-list [data-scroll-reveal]:nth-child(3),
+.landing-how-steps [data-scroll-reveal]:nth-child(3) {
+  transition-delay: 140ms;
 }
 
 .landing-hero h1 {
@@ -1927,7 +1950,7 @@ a {
 .landing-pipeline-section {
   width: 100%;
   margin: 0;
-  padding: 3rem var(--page-gutter) 7rem;
+  padding: 3rem var(--page-gutter) 3.5rem;
 }
 
 .landing-pipeline-intro {
@@ -1991,7 +2014,7 @@ a {
 }
 
 .landing-features {
-  padding: 6.5rem var(--page-gutter);
+  padding: 4rem var(--page-gutter);
 }
 
 .landing-section-intro {
@@ -2048,7 +2071,7 @@ a {
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
   background: #f5f6f5;
-  padding: 5rem var(--page-gutter);
+  padding: 4rem var(--page-gutter);
 }
 
 .landing-how-portrait {
@@ -2098,7 +2121,7 @@ a {
 }
 
 .landing-about {
-  padding: 5rem var(--page-gutter);
+  padding: 4rem var(--page-gutter);
 }
 
 .landing-about-links {
@@ -2142,6 +2165,8 @@ a {
   }
 
   .landing-hero-copy {
+    align-self: auto;
+    margin-top: 0;
     max-width: 620px;
   }
 
@@ -2151,7 +2176,7 @@ a {
   }
 
   .landing-pipeline-section {
-    padding-block: 2rem 5rem;
+    padding-block: 2rem 3rem;
   }
 
   .landing-features,
@@ -2162,6 +2187,14 @@ a {
 
   .landing-how {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-reveal-enabled [data-scroll-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

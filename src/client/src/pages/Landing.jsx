@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { BrandLogo } from '../components/common/BrandLogo'
@@ -47,10 +47,42 @@ const features = [
 
 export default function Landing() {
   const [activeStage, setActiveStage] = useState(pipelineStages[0].id)
+  const landingRef = useRef(null)
   const selectedStage = pipelineStages.find(stage => stage.id === activeStage)
 
+  useEffect(() => {
+    const landing = landingRef.current
+    if (
+      !landing
+      || !('IntersectionObserver' in window)
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return
+    }
+
+    const revealItems = landing.querySelectorAll('[data-scroll-reveal]')
+    if (!revealItems.length) return
+
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          currentObserver.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' })
+
+    landing.classList.add('landing-reveal-enabled')
+    revealItems.forEach(item => observer.observe(item))
+
+    return () => {
+      observer.disconnect()
+      landing.classList.remove('landing-reveal-enabled')
+    }
+  }, [])
+
   return (
-    <main className="landing" id="main-content">
+    <main className="landing" id="main-content" ref={landingRef}>
       <header className="landing-header">
         <Link to="/" className="landing-brand" aria-label="Hire Engine home">
           <BrandLogo />
@@ -91,11 +123,11 @@ export default function Landing() {
       </section>
 
       <section className="landing-pipeline-section" aria-labelledby="pipeline-title">
-        <div className="landing-pipeline-intro">
+        <div className="landing-pipeline-intro" data-scroll-reveal>
           <h2 id="pipeline-title">A clear view of every candidate</h2>
           <p>Follow applications, interviews, and team review in one connected pipeline.</p>
         </div>
-        <section className="landing-demo" data-ui aria-label="Interactive example hiring pipeline">
+        <section className="landing-demo" data-ui data-scroll-reveal aria-label="Interactive example hiring pipeline">
           <header className="landing-demo-heading">
             <div>
               <h2>Candidate pipeline</h2>
@@ -133,13 +165,13 @@ export default function Landing() {
       </section>
 
       <section className="landing-features" id="features" aria-labelledby="features-title">
-        <div className="landing-section-intro">
+        <div className="landing-section-intro" data-scroll-reveal>
           <h2 id="features-title">One process, from role to decision</h2>
           <p>Give your hiring team a shared view of what is happening and what needs attention next.</p>
         </div>
         <div className="landing-feature-list">
           {features.map(({ title, description }) => (
-            <article className="landing-feature" key={title}>
+            <article className="landing-feature" data-scroll-reveal key={title}>
               <h3>{title}</h3>
               <p>{description}</p>
             </article>
@@ -148,24 +180,24 @@ export default function Landing() {
       </section>
 
       <section className="landing-how" id="how-it-works" aria-labelledby="how-title">
-        <figure className="landing-how-portrait">
+        <figure className="landing-how-portrait" data-scroll-reveal>
           <img src="/image1.png" alt="Recruiter reviewing an application on a phone" loading="lazy" />
         </figure>
         <div className="landing-how-content">
-          <div className="landing-how-intro">
+          <div className="landing-how-intro" data-scroll-reveal>
             <h2 id="how-title">A clearer hiring journey</h2>
             <p>Keep the next action visible at every stage, from opening a role to meeting a candidate.</p>
           </div>
           <ol className="landing-how-steps">
-            <li>
+            <li data-scroll-reveal>
               <h3>Set up the role</h3>
               <p>Define the position, requirements, and interview availability before you publish.</p>
             </li>
-            <li>
+            <li data-scroll-reveal>
               <h3>Review applicants</h3>
               <p>Collect applications and use structured signals to decide who moves forward.</p>
             </li>
-            <li>
+            <li data-scroll-reveal>
               <h3>Meet and decide</h3>
               <p>Coordinate interviews, share feedback, and keep the hiring decision with your team.</p>
             </li>
@@ -174,14 +206,14 @@ export default function Landing() {
       </section>
 
       <section className="landing-about" id="about-us" aria-labelledby="about-title">
-        <div>
+        <div data-scroll-reveal>
           <h2 id="about-title">Built with care for better hiring</h2>
           <p>
             HireEngine is a recruiting project by Mahmood Ahsan, created to make role management,
             candidate review, and interview coordination feel like one connected process.
           </p>
         </div>
-        <div className="landing-about-links">
+        <div className="landing-about-links" data-scroll-reveal>
           <a href="https://www.linkedin.com/in/mahmoodahsan" target="_blank" rel="noreferrer">
             Connect on LinkedIn <ArrowRight size={15} aria-hidden="true" />
           </a>
