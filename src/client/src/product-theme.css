@@ -845,7 +845,7 @@ a {
 .landing-hero {
   display: grid;
   width: min(100% - 48px, 1240px);
-  min-height: auto;
+  min-height: min(680px, calc(100svh - 76px));
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
@@ -858,8 +858,7 @@ a {
 }
 
 .landing-hero-copy {
-  align-self: start;
-  margin-top: clamp(2.5rem, 8vh, 4.5rem);
+  align-self: center;
   padding: 0;
 }
 
@@ -1857,7 +1856,7 @@ a {
 
 .landing-hero {
   width: 100%;
-  min-height: calc(100svh - 76px);
+  min-height: min(680px, calc(100svh - 76px));
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(2rem, 5vw, 5rem);
   padding: 2rem var(--page-gutter) 3.5rem;
