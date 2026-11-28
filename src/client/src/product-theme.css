@@ -1774,6 +1774,18 @@ a {
   }
 }
 
+@keyframes landing-copy-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Public landing page, following the HireEngine visual design guide. */
 .landing {
   background: #ffffff;
@@ -1822,10 +1834,28 @@ a {
 
 .landing-hero {
   width: 100%;
-  min-height: 570px;
+  min-height: calc(100svh - 76px);
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(2rem, 5vw, 5rem);
   padding: 2rem var(--page-gutter) 3.5rem;
+}
+
+.landing-hero-copy > * {
+  animation: landing-copy-enter 420ms ease-out both;
+}
+
+.landing-hero-copy > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.landing-hero-copy > :nth-child(3) {
+  animation-delay: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero-copy > * {
+    animation: none;
+  }
 }
 
 .landing-hero-copy {
@@ -2105,7 +2135,7 @@ a {
   }
 
   .landing-hero {
-    min-height: auto;
+    min-height: calc(100svh - 76px);
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     padding-block: 3rem 2rem;
@@ -2139,6 +2169,10 @@ a {
   .landing-header {
     width: 100%;
     height: 68px;
+  }
+
+  .landing-hero {
+    min-height: calc(100svh - 68px);
   }
 
   .landing-header .brand-logo {
